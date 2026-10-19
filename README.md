@@ -44,6 +44,7 @@ SSP Cloud → **Mon compte → Mes secrets**. Crée les clés dont tu as besoin 
 | `GITHUB_TOKEN` | pousser / cloner sur GitHub | `repo` uniquement |
 | `GITLAB_TOKEN` | pousser / cloner sur GitLab.com | `write_repository` |
 | `GITLAB_INSEE_TOKEN` | instance GitLab interne | `write_repository` |
+| `GITLAB_SSPCLOUD_TOKEN` | GitLab du SSP Cloud (`git.lab.sspcloud.fr`) | `write_repository` |
 | `GIT_NAME` | *(optionnel)* surcharger le nom d'auteur | — |
 | `GIT_EMAIL` | *(optionnel)* surcharger l'email d'auteur | — |
 
@@ -115,6 +116,20 @@ Deux conséquences utiles :
 
 Le token n'est **jamais écrit sur disque** : il vit dans Vault et ne transite
 qu'en mémoire, le temps d'une opération Git.
+
+### Vérifier que les tokens ne sont pas expirés
+
+```bash
+git-credential-vault check                    # toutes les forges connues
+git-credential-vault check git.lab.sspcloud.fr  # une seule
+```
+
+Le helper interroge l'API de chaque forge et affiche `OK`, `BIENTOT` (expire dans
+moins de 14 jours), `EXPIRE` ou `INCONNU` (forge injoignable), sans jamais
+afficher le token. Le code de sortie vaut 1 si un token est expiré. La
+vérification est aussi lancée au démarrage par `setup_git.sh` (informatif). Un
+token GitHub classique sans expiration est signalé « sans date d'expiration
+connue ».
 
 ### Ajouter une forge
 

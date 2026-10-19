@@ -105,6 +105,11 @@ else
   echo "[git] Aucun GIT_REPOSITORY fourni : pas de clonage."
 fi
 
+# -- 5b. Verifier que les tokens ne sont pas expires -----------------------
+# Informatif : ne bloque jamais le demarrage. Aucun token n'est affiche.
+echo "[git] Verification des tokens..."
+"$HELPER" check || echo "[git] ATTENTION : au moins un token est expire, voir ci-dessus."
+
 # -- 6. Droits (le script tourne souvent en root) --------------------------
 if [ "$(id -u)" = "0" ]; then
   chown -R onyxia:onyxia "$USER_HOME/.local" "$WORK_DIR" 2>/dev/null || true
